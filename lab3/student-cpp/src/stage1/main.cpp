@@ -1,8 +1,3 @@
-// Lab 3, stage 1: for each query FROM TO D find all routes of 1-3 flights (0-2 transfers) leaving
-// FROM on day D, count them and print the 10 cheapest.
-//
-//   ./out/stage1 [--impl sequential|static|pool] [--threads N] [--chunk K] [--only 1,2] [--stats]
-//                [--schedule path] [--queries path]
 #include <algorithm>
 #include <chrono>
 #include <cstdio>
