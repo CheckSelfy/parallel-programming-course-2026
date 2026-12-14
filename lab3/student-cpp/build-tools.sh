@@ -7,5 +7,5 @@ mkdir -p out
 CXX=${CXX:-g++}
 $CXX -O2 -std=c++20 -Wall tools/gen.cpp -o out/gen
 $CXX -O2 -std=c++20 -Wall tools/stage1_check.cpp -o out/stage1_check
-$CXX -O2 -std=c++20 -pthread -Wall tools/mock.cpp -o out/mock
+$CXX -O2 -std=c++20 -pthread -Wall -I/opt/homebrew/opt/boost/include tools/mock.cpp -o out/mock
 echo "built $(pwd)/out/{gen,stage1_check,mock}"

@@ -6,8 +6,10 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 CXX=${CXX:-g++}
-FLAGS=(-O2 -std=c++20 -pthread -Wall -Wno-unused-parameter -Wno-unused-private-field)
-KIT_SRC=(src/harness.cpp src/kit.cpp src/schedule.cpp src/airline_client.cpp src/student_aggregator.cpp)
+BOOST=$(brew --prefix boost 2>/dev/null || true)
+FLAGS=(-O2 -std=c++20 -pthread -Wall -Wno-unused-parameter -Wno-unused-private-field ${BOOST:+-I"$BOOST/include"})
+KIT_SRC=(src/harness.cpp src/kit.cpp src/schedule.cpp src/airline_client.cpp src/student_aggregator.cpp
+         src/stage2/agg_common.cpp src/stage2/blocking_aggregator.cpp src/stage2/coro_aggregator.cpp)
 
 srcs=("${KIT_SRC[@]}")
 incs=()
@@ -36,7 +38,7 @@ for s in "${srcs[@]}"; do
   fi
   if [ $stale = 1 ]; then
     echo "compiling $s"
-    "$CXX" "${FLAGS[@]}" -Isrc "${incs[@]}" -MMD -MF "$d" -c "$abs" -o "$o" &
+    "$CXX" "${FLAGS[@]}" -Isrc ${incs[@]+"${incs[@]}"} -MMD -MF "$d" -c "$abs" -o "$o" &
     pids+=($!)
   fi
   objs+=("$o")
